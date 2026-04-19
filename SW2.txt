@@ -1,0 +1,62 @@
+enable
+conf t
+hostname 	SW2-C
+service password-encryption 
+ip domain-name itla.edu.do
+username matricula privilege 15 secret Fe2024
+username opelegrino privilege 15 secret Fe2024
+crypto key generate rsa 
+1024
+ip ssh version 2
+line vty 0 4
+login local
+transport input ssh
+end
+ wr
+enable
+conf t
+vlan 300
+name estudiantes
+exit
+vlan 500
+name academicos
+exit
+vlam 999
+name admin
+exit
+interface g0/2
+switchport mode trunk
+switchport trunk native vlan 999
+switchport trunk allowed vlan 300,500,999
+no shutdown
+exit
+interface range fa0/23 - 24
+switchport mode trunk
+switchport trunk native vlan 999
+switchport trunk allowed vlan 300,500,999
+channel-group 1 mode active
+no shutdown
+exit
+interface port-channel1
+switchport mode trunk
+switchport trunk native vlan 999
+switchport trunk allowed vlan 300,500,999
+exit
+interface fa0/5
+switchport mode access
+switchport access vlan 500
+spanning-tree portfast
+spanning-tree bpduguard enable
+exit
+end
+wr
+enable
+conf t
+interface vlan 999
+ip address 192.168.99.11 255.255.255.0
+no shutdown
+exit
+
+ip default-gateway 192.168.99.1
+end
+wr

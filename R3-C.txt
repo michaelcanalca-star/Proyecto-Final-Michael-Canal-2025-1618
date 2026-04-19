@@ -1,0 +1,32 @@
+enable
+conf t
+hostname 	R3-C
+service password-encryption 
+ip domain-name itla.edu.do
+username matricula privilege 15 secret Fe2024
+username opelegrino privilege 15 secret Fe2024
+crypto key generate rsa 
+1024
+ip ssh version 2
+line vty 0 4
+login local
+transport input ssh
+end 
+wr
+enable
+conf t
+interface g0/0
+ip address 192.168.32.1 255.255.255.0
+no shutdown
+exit
+interface s0/0/0
+ip address 192.168.100.5 255.255.255.252
+no  shutdown
+exit
+end
+wr
+enable
+conf t
+ip route 0.0.0.0 0.0.0.0 192.168.100.6
+end
+wr

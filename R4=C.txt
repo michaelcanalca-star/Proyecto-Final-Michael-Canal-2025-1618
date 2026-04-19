@@ -1,0 +1,87 @@
+enable
+conf t
+hostname 	R4-C
+service password-encryption 
+ip domain-name itla.edu.do
+username matricula privilege 15 secret Fe2024
+username opelegrino privilege 15 secret Fe2024
+crypto key generate rsa 
+1024
+ip ssh version 2
+line vty 0 4
+login local
+transport input ssh
+end
+ wr
+enable 
+conf t
+interface s0/0/0
+ip address 192.168.100.9 255.255.255.252
+clock rate 2000000
+no shutdown
+exit
+interface g0/1
+no shutdown
+exit
+interface g0/1.300
+encapsulation dot1q 300
+ip address 192.168.30.3 255.255.255.0
+exit
+interface g0/1.500
+encapsulation dot1q 500
+ip address 192.168.50.3 255.255.255.0
+exit
+interface g0/1.999
+encapsulation dot1q 999
+ip address 192.168.99.3 255.255.255.0
+end
+wr
+enable
+conf t
+interface g0/1.300
+standby version 2
+standby 300 ip 192.168.30.1
+standby 300 priority 150
+standby 300 preempt
+exit
+interface g0/1.500
+standby version 2
+standby 500 ip 192.168.50.1
+standby 500 priority 150
+standby 500 preempt
+exit
+
+interface g0/1.999
+standby version 2
+standby 999 ip 192.168.99.1
+standby 999 priority 150
+standby 999 preempt
+exit
+ip route 0.0.0.0 0.0.0.0 192.168.100.10
+end
+wr
+ip route 0.0.0.0 0.0.0.0 192.168.100.10
+end
+wr
+ip dhcp pool VLAN300
+network 192.168.30.0 255.255.255.0
+default-router 192.168.30.1
+dns-server 192.168.32.5
+exit
+ip dhcp pool VLAN500
+network 192.168.50.0 255.255.255.0
+default-router 192.168.50.1
+dns-server 192.168.32.5
+exit
+ip dhcp pool VLAN999
+network 192.168.99.0 255.255.255.0
+default-router 192.168.99.1
+dns-server 192.168.32.5
+exit
+ip dhcp pool LAN32
+network 192.168.32.0 255.255.255.0
+default-router 192.168.32.1
+dns-server 192.168.32.5
+exit
+end
+wr

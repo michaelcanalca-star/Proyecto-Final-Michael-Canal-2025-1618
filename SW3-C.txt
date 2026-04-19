@@ -1,0 +1,45 @@
+enable
+conf t
+hostname 	SW3-C
+service password-encryption 
+ip domain-name itla.edu.do
+username matricula privilege 15 secret Fe2024
+username opelegrino privilege 15 secret Fe2024
+crypto key generate rsa 
+1024
+ip ssh version 2
+line vty 0 4
+login local
+transport input ssh
+end
+ wr
+enable
+conf t
+spanning-tree mode pvst
+interface fa0/1
+spanning-tree portfast
+exit
+
+interface fa0/2
+spanning-tree portfast
+exit
+
+interface fa0/3
+spanning-tree portfast
+exit
+
+interface fa0/4
+spanning-tree portfast
+exit
+end
+wr
+enable
+conf t
+interface vlan 1
+ip address 192.168.32.2 255.255.255.0
+no shutdown
+exit
+
+ip default-gateway 192.168.32.1
+end
+wr
